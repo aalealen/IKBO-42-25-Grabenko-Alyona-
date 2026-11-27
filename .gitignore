@@ -13,3 +13,8 @@ Thumbs.db
 
 # Generated graph files
 dependency_graph.*
+
+# Variant 8 generated files
+/result.json
+/web_service.json
+/smart_home.json

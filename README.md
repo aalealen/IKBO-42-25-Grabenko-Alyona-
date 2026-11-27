@@ -8,3 +8,40 @@
 - [Практическая работа №1 из сборника. Вариант №8. Эмулятор оболочки ОС](./sbornik1/)
 - [Практическая работа №2 (Вариант №8). Визуализатор графа зависимостей](./sbornik2/)
 - [Домашняя контрольная работа](./sbornik3/)
+
+## Домашнее задание по конфигурационному управлению — вариант 8
+
+Реализован инструмент преобразования учебного конфигурационного
+языка в JSON с использованием библиотеки Lark.
+
+Исходный код:
+- src/variant8_main.py — основной модуль программы.
+- src/variant8_grammar.lark — грамматика языка Lark.
+- tests/test_variant8_parser.py — автоматические тесты.
+
+Примеры:
+- examples/web_service.conf — конфигурация веб-сервиса.
+- examples/smart_home.conf — конфигурация умного дома.
+
+Установка зависимостей:
+python -m pip install -r requirements.txt
+
+Запуск:
+python -m src.variant8_main examples/web_service.conf result.json
+
+Второй пример:
+python -m src.variant8_main examples/smart_home.conf smart_home.json
+
+Тестирование:
+python -m unittest discover -s tests -p "test_variant8_parser.py" -v
+
+Поддерживаются числа, строки, массивы, вложенные массивы,
+однострочные комментарии, объявления констант и ссылки на константы.
+
+Основные функции:
+- create_parser() — создание Lark-парсера.
+- convert_text() — разбор исходной конфигурации.
+- resolve_constants() — вычисление констант.
+- evaluate_name() — разрешение ссылок и обнаружение циклов.
+- evaluate_value() — рекурсивное вычисление значений.
+- main() — чтение входного файла и запись JSON.

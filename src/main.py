@@ -212,13 +212,16 @@ def print_dependency_graph(args):
         known = any(args.package in deps for deps in dependency_map.values())
         if not known:
             raise ValueError(
-                f"Пакет '{args.package}' не найден в репозитории/тестовом графе."
+                f"Пакет '{args.package}' не найден "
+                "в репозитории/тестовом графе."
             )
         dependency_map[args.package] = []
     graph = build_graph_bfs_recursive(args.package, dependency_map)
     print(f"\nТранзитивный граф зависимостей для пакета {args.package}:")
     for package, dependencies in graph.items():
-        detail = ", ".join(dependencies) if dependencies else "(нет зависимостей)"
+        detail = (
+            ", ".join(dependencies) if dependencies else "(нет зависимостей)"
+        )
         print(f"{package}: {detail}")
     if args.ascii_tree:
         print("\nASCII-дерево:")

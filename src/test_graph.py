@@ -34,19 +34,20 @@ def load_test_graph(file_path):
                 "должны быть списком."
             )
 
-        normalized_dependencies = []
-        for dependency in dependencies:
-            if (
-                not isinstance(dependency, str)
-                or not dependency.isalpha()
-                or not dependency.isupper()
-            ):
-                raise ValueError(
-                    f"Название зависимости '{dependency}' должно состоять "
-                    "из заглавных латинских букв."
-                )
-            normalized_dependencies.append(dependency)
-
-        graph[package] = normalized_dependencies
+        graph[package] = validate_dependencies(dependencies)
 
     return graph
+
+
+def validate_dependencies(dependencies):
+    """Validate names of dependencies in the graph."""
+    result = []
+    for dependency in dependencies:
+        if (not isinstance(dependency, str) or not dependency.isalpha()
+                or not dependency.isupper()):
+            raise ValueError(
+                f"Название зависимости '{dependency}' должно состоять "
+                "из заглавных латинских букв."
+            )
+        result.append(dependency)
+    return result
